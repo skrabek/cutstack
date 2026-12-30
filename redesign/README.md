@@ -44,8 +44,8 @@ This reads only the browser it is run in.
 - **Visit counting** (`site-metrics.js`, `metrics/`). It needs a database that was never set up.
 - **Tip links.** The old ones were placeholders. Add real Stripe links in the `TIPS` line in `site/support.html`.
 
-## Adding it to projects.skrabek.com
+## Publishing it
 
-Not published yet. It is set up on that site's `add-cutstack` branch. Its build takes `redesign/site/`, stops if there are changes that aren't committed here, adds the shared bar, and runs `stamp.mjs --built` on its own copy so offline copies update. So: change `site/`, run `stamp.mjs`, commit, then build there.
+Live at https://projects.skrabek.com/cutstack/ since 30 December 2026, as part of the `projects-site` project. That site's build takes `redesign/site/`, stops if there are changes that aren't committed here, adds the shared bar, and runs `stamp.mjs --built` on its own copy so offline copies update. So: change `site/`, run `stamp.mjs`, commit, then build and deploy there.
 
 The pages already name `https://projects.skrabek.com/cutstack/` as their address.
