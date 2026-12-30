@@ -27,12 +27,10 @@
   <footer class="foot"><p>CutStack is a planning tool. Check every measurement, your blade width and your setup before you cut.</p>
     <p><a href="how-it-works.html">How it works</a><a href="changelog.html">What's new</a><a href="privacy.html">Privacy</a><a href="support.html" aria-current="page">Support</a><a href="mailto:hello@skrabek.com?subject=CutStack%20feedback">Send feedback</a></p></footer>
   <script>
-    // Stripe payment links. Leave a link empty until it exists; the page then says tips aren't set up.
+    // Stripe payment links. The tip section stays hidden until at least one link is filled in.
     var TIPS = [["$3", "Quick thanks", ""], ["$5", "That saved me time", ""], ["$10", "This tool is great", ""], ["You choose", "Any amount", ""]];
     var ready = TIPS.filter(function (t) { return t[2]; });
-    document.getElementById("tips").innerHTML = "<h2>Leave a tip</h2>" + (ready.length
-      ? "<p>Tips are optional. Stripe handles the payment.</p><p style=\"display:flex;flex-wrap:wrap;gap:8px\">" + ready.map(function (t) { return "<a class=\"btn\" rel=\"noopener\" href=\"" + t[2] + "\">" + t[0] + " <span class=\"muted\">" + t[1] + "</span></a>"; }).join("") + "</p>"
-      : "<p>Tips aren't set up yet.</p>");
+    if (ready.length) document.getElementById("tips").innerHTML = "<h2>Leave a tip</h2><p>Tips are optional. Stripe handles the payment.</p><p style=\"display:flex;flex-wrap:wrap;gap:8px\">" + ready.map(function (t) { return "<a class=\"btn\" rel=\"noopener\" href=\"" + t[2] + "\">" + t[0] + " <span class=\"muted\">" + t[1] + "</span></a>"; }).join("") + "</p>";
   </script>
 </body>
 </html>
