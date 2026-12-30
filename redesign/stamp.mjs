@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 const [folder, ...extra] = process.argv[2] === "--built" ? process.argv.slice(3) : [];
 const site = folder ? `${resolve(folder)}/` : fileURLToPath(new URL("site/", import.meta.url));
 const files = readdirSync(site, { recursive: true, withFileTypes: true })
-  .filter((entry) => entry.isFile() && entry.name !== "sw.js" && entry.name !== "LICENSE" && !entry.name.startsWith("."))
+  .filter((entry) => entry.isFile() && entry.name !== "sw.js" && entry.name !== "LICENSE" && entry.name !== "share.png" && !entry.name.startsWith("."))
   .map((entry) => `${entry.parentPath}/${entry.name}`.replaceAll("\\", "/").slice(site.replaceAll("\\", "/").length).replace(/^\//, ""))
   .sort()
   .concat(extra);

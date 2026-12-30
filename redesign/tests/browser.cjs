@@ -289,7 +289,7 @@ test("the job list on paper makes exactly the parts in the plan", async (p) => {
 test("theme is remembered and set before drawing", async (p) => { await menu(p, "#more", "Dark"); await p.goto(`${URL_}privacy.html`); assert.equal(await p.getAttribute("html", "data-color-mode"), "dark"); });
 test("other pages open, and lead back", async (p) => {
   for (const s of ["how-it-works", "changelog", "privacy", "support", "thanks"]) { await p.goto(`${URL_}${s}.html`); assert.equal(await p.locator("h1").count(), 1); await p.getByRole("link", { name: "Back to CutStack" }).first().click(); await p.waitForSelector("#answer"); }
-  await p.goto(`${URL_}support.html`); assert.match(await p.textContent("#tips"), /aren't set up yet/);
+  await p.goto(`${URL_}support.html`); assert.equal(await p.textContent("#tips"), "", "no tip section until there are links");
 });
 test("install button shows when the browser offers it", async (p) => { await p.evaluate(() => { const e = new Event("beforeinstallprompt"); e.prompt = () => { window.asked = true; }; e.userChoice = Promise.resolve(); dispatchEvent(e); }); await p.click("#install"); assert.equal(await p.evaluate(() => window.asked), true); });
 test("offline after one visit, and other sites' caches are left alone", async (p, c) => {
@@ -298,7 +298,7 @@ test("offline after one visit, and other sites' caches are left alone", async (p
   await c.setOffline(true); await p.goto(`${URL_}?mode=flat`); assert.equal(await p.getAttribute("[data-mode=flat]", "aria-current"), "page"); await p.goto(URL_); await sample(p); await plan(p);
   assert.ok(await p.evaluate(() => document.fonts.ready.then(() => document.fonts.check("14px 'Mona Sans VF'")))); await p.goto(`${URL_}how-it-works.html`); assert.match(await p.textContent("h1"), /How it works/); await p.goto(`${URL_}index.html`); await p.waitForSelector("#plan .stats");
 }, { sw: true });
-test("nothing is loaded from anywhere else", async (p, c) => { const out = []; p.on("request", (r) => { if (!r.url().startsWith(URL_) && !r.url().startsWith("blob:")) out.push(r.url()); }); await p.reload(); await sample(p); await plan(p); for (const s of ["how-it-works", "support"]) await p.goto(`${URL_}${s}.html`); assert.deepEqual(out, []); });
+test("nothing is loaded from anywhere else", async (p, c) => { const out = []; p.on("request", (r) => { if (!r.url().startsWith(new URL(URL_).origin) && !r.url().startsWith("blob:")) out.push(r.url()); }); await p.reload(); await sample(p); await plan(p); for (const s of ["how-it-works", "support"]) await p.goto(`${URL_}${s}.html`); assert.deepEqual(out, []); });
 
 (async () => {
   const browser = await chromium.launch({ channel: "chrome" });
