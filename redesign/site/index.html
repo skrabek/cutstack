@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CutStack: cut lists for boards and sheets</title>
+  <meta name="description" content="Turn the boards and sheets you have into the parts you need. CutStack works out what to buy and how to cut it, and works offline.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://projects.skrabek.com/cutstack/">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/primer.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top no-print">
+    <div class="top-row">
+      <a class="brand" href="./"><svg viewBox="8 8 48 48" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 8H56V34L40 24V34L24 24V34L8 24ZM8 39.8L12.5 42.6V32.6L28.5 42.6V32.6L44.5 42.6V32.6L56 39.8V56H8Z"/></svg><span>CutStack</span></a>
+      <div class="project"><h1><button type="button" id="project-name" title="Rename or save as"></button></h1><p id="save-state"></p></div>
+      <div class="top-actions">
+        <button type="button" class="btn btn-invisible" id="install" hidden data-icon="download"><span>Install</span></button>
+        <button type="button" class="btn" id="new" data-icon="plus"><span>New</span></button>
+        <button type="button" class="btn" id="open" data-icon="file-directory"><span>Open</span></button>
+        <button type="button" class="btn" id="save" data-icon="check"><span>Save</span></button>
+        <button type="button" class="btn btn-icon" id="more" data-icon="three-bars" aria-haspopup="menu" aria-expanded="false" aria-label="More"></button>
+      </div>
+    </div>
+    <nav class="tabs" id="modes" aria-label="Kind of stock">
+      <a href="?mode=linear" data-mode="linear" data-icon="stack"><span>Boards</span></a>
+      <a href="?mode=flat" data-mode="flat" data-icon="table"><span>Sheets</span></a>
+      <a href="?mode=framing" data-mode="framing" data-icon="container"><span>Wall framing</span></a>
+    </nav>
+  </header>
+  <section class="paper-bar no-print" id="paper-bar" aria-labelledby="paper-title" hidden><h1 class="vh" id="paper-title">Print preview</h1><p><strong id="paper-count" role="status"></strong></p><div><div id="paper-options" class="paper-options"></div><button type="button" class="btn btn-primary" id="paper-print">Print</button><button type="button" class="btn" id="paper-close">Close preview</button></div></section>
+
+  <main id="main" tabindex="-1">
+    <div class="tools no-print">
+      <div id="views"></div>
+      <div class="tools-end">
+        <button type="button" class="btn btn-invisible btn-icon" id="undo" data-icon="undo" aria-label="Undo" title="Undo (Ctrl+Z)"></button>
+        <button type="button" class="btn btn-invisible btn-icon" id="redo" data-icon="redo" aria-label="Redo" title="Redo (Ctrl+Y)"></button>
+        <label class="inline-field"><span>Units</span><select class="select" id="units"></select></label>
+      </div>
+    </div>
+    <div id="notice" class="no-print"></div>
+    <div id="welcome"></div>
+    <div id="lists"></div>
+    <div id="plan"></div>
+  </main>
+
+  <div id="paper" role="main" aria-label="Pages"></div>
+  <div class="answer" id="answer" hidden role="region" aria-label="Plan so far"><p id="answer-line"></p><button type="button" class="btn btn-primary" id="answer-go"></button></div>
+  <footer class="foot no-print"><p>CutStack is a planning tool. Check every measurement, your blade width and your setup before you cut.</p>
+    <p><a href="how-it-works.html">How it works</a><a href="changelog.html">What's new</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></p></footer>
+  <div id="live" class="vh" role="status" aria-live="polite"></div>
+  <input type="file" id="file" accept=".json,application/json" hidden aria-hidden="true" tabindex="-1">
+  <noscript><p class="noscript">CutStack needs JavaScript to work out your cut plan.</p></noscript>
+
+  <script src="js/icons.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/plan.js"></script>
+  <script src="js/framing.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/results.js"></script>
+  <script src="js/print.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

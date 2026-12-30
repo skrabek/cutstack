@@ -1,0 +1,16 @@
+/* Primer design tokens (@primer/primitives 11.10.1), unchanged copies. */
+@import url("primer/base-size.css");
+@import url("primer/base-typography.css");
+@import url("primer/base-motion.css");
+@import url("primer/size.css");
+@import url("primer/size-fine.css");
+@import url("primer/size-coarse.css");
+@import url("primer/border.css");
+@import url("primer/radius.css");
+@import url("primer/z-index.css");
+@import url("primer/typography.css");
+@import url("primer/space.css");
+@import url("primer/motion.css");
+@import url("primer/light.css");
+@import url("primer/dark.css");
+@import url("fonts.css");
