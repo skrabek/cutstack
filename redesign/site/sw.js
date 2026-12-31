@@ -1,5 +1,5 @@
 /* Keeps CutStack working offline. VERSION and FILES are written by `node redesign/stamp.mjs`. */
-const VERSION = "e97c3ae6d589";
+const VERSION = "6545895cbe04";
 const FILES = [
   "changelog.html",
   "css/app.css",

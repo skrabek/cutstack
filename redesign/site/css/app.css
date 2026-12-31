@@ -94,7 +94,7 @@ textarea.input { display: block; resize: vertical; }
 .brand { display: flex; align-items: center; gap: 8px; color: inherit; font-weight: var(--base-text-weight-semibold); font-size: 16px; text-decoration: none; border-radius: var(--borderRadius-medium); }
 .brand svg { flex: none; }
 .project { flex: 1 1 200px; min-width: 0; padding-inline-start: 16px; border-inline-start: 1px solid var(--borderColor-default); }
-.project h1 { font-size: 16px; line-height: 24px; }
+.project h2 { font-size: 16px; line-height: 24px; }
 .project button { max-width: 100%; min-height: 24px; padding: 0 4px; margin-inline-start: -4px; border: 0; border-radius: var(--borderRadius-medium); background: none; font-weight: var(--base-text-weight-semibold); text-align: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; cursor: pointer; }
 .project button:hover { background: var(--button-invisible-bgColor-hover); }
 .project p { min-height: 18px; font-size: 12px; line-height: 18px; color: var(--fgColor-muted); }
