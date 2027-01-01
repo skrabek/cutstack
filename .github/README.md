@@ -1,10 +1,16 @@
+<div align="center">
+
+<img src="../redesign/site/icon.svg" width="88" height="88" alt="">
+
 # CutStack
 
 List the wood you have and the parts you need. CutStack works out what to buy and how to cut it.
 
 **[Try it live](https://projects.skrabek.com/cutstack/)** · [More projects](https://projects.skrabek.com/) · Made by [Skrabek](https://skrabek.com/)
 
-[![Opening the sample garden bed, making a cut plan, and scrolling through the drawing of each board](readme/cutstack-plan.gif)](https://projects.skrabek.com/cutstack/)
+<a href="https://projects.skrabek.com/cutstack/"><img src="readme/cutstack-cut.gif" alt="Twelve loose garden bed parts slide onto seven boards, a saw makes each cut, and the leftovers are measured"></a>
+
+</div>
 
 It runs in the browser, saves your projects there, and works offline.
 
@@ -14,7 +20,7 @@ It runs in the browser, saves your projects there, and works offline.
 - **Paper for the shop:** a cut sheet on Letter or A4, in colour or black and white.
 
 <details>
-<summary><b>Change a part, and see at once if it still fits</b></summary>
+<summary><b>See the app: change a part, and it says at once if it still fits</b></summary>
 <br>
 
 <img src="readme/cutstack-edit.gif" alt="Asking for eight long boards instead of four; CutStack says four parts no longer fit and why">
